@@ -1,11 +1,11 @@
-export default function Product({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+import { Suspense } from "react";
+
+export default function ProductPage({ params }: PageProps<"/products/[id]">) {
   return (
-    <div>
-      <h1>Product</h1>
-    </div>
+    <main>
+      <Suspense fallback={<p>Loading product…</p>}>
+        {params.then(({ id }) => <h1>Product {id}</h1>)}
+      </Suspense>
+    </main>
   );
 }
